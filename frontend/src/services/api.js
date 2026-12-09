@@ -38,18 +38,28 @@ export const alertsApi = {
 export const eventsApi = {
   list: (params) => api.get('/events', { params }),
   stats: () => api.get('/events/stats'),
+  import: (data) => api.post('/events/import', data),
   kql: (query) => api.post('/events/kql', { query }),
+};
+
+// Offline log analyzer (Go service) — deep OSINT-enriched IOC report over a batch of logs,
+// independent of the live ingestion pipeline eventsApi.import() drives.
+export const analyzeApi = {
+  offline: (data) => api.post('/analyze/offline', data),
+  offlineHtml: (data) => api.post('/analyze/offline', data, { params: { format: 'html' }, responseType: 'text' }),
 };
 
 export const intelApi = {
   iocs: (params) => api.get('/intel/iocs', { params }),
   createIoc: (data) => api.post('/intel/iocs', data),
   feeds: () => api.get('/intel/feeds'),
+  syncFeeds: () => api.post('/intel/feeds/sync'),
 };
 
 export const correlationApi = {
   rules: () => api.get('/correlation/rules'),
   toggleRule: (id, enabled) => api.patch(`/correlation/rules/${id}`, { enabled }),
+  updateRule: (id, data) => api.patch(`/correlation/rules/${id}`, data),
   createRule: (data) => api.post('/correlation/rules', data),
   crossHits: () => api.get('/correlation/cross-hits'),
 };
@@ -101,6 +111,7 @@ export const vulnApi = {
 export const ocsfApi = {
   parse: (raw) => api.post('/ocsf/parse', { raw }),
   schema: () => api.get('/ocsf/schema'),
+  profiles: () => api.get('/ocsf/profiles'),
   stats: () => api.get('/ocsf/stats'),
   events: (params) => api.get('/ocsf/events', { params }),
   event: (id) => api.get(`/ocsf/events/${id}`),
@@ -120,6 +131,7 @@ export const incidentsApi = {
   create: (data) => api.post('/incidents', data),
   createFromAlert: (alertId) => api.post(`/incidents/from-alert/${alertId}`),
   get: (id) => api.get(`/incidents/${id}`),
+  report: (id) => api.get(`/incidents/${id}/report`),
   update: (id, data) => api.patch(`/incidents/${id}`, data),
   addNote: (id, note) => api.post(`/incidents/${id}/notes`, { note }),
   linkAlert: (id, alertId) => api.post(`/incidents/${id}/alerts`, { alert_id: alertId }),
@@ -130,17 +142,26 @@ export const osintApi = {
   lookupDomain: (domain) => api.get('/osint/domain', { params: { domain } }),
   lookupHash: (hash) => api.get('/osint/hash', { params: { hash } }),
   lookupEmail: (email) => api.get('/osint/email', { params: { email } }),
+  lookupUrl: (url) => api.get('/osint/url', { params: { url } }),
 };
 
 export const teamsApi = {
   list: () => api.get('/teams'),
   create: (data) => api.post('/teams', data),
+  update: (id, data) => api.patch(`/teams/${id}`, data),
   remove: (id) => api.delete(`/teams/${id}`),
 };
 
 export const usersApi = {
   list: () => api.get('/users'),
   update: (id, data) => api.patch(`/users/${id}`, data),
+};
+
+export const tenantsApi = {
+  list: () => api.get('/tenants'),
+  create: (data) => api.post('/tenants', data),
+  update: (id, data) => api.patch(`/tenants/${id}`, data),
+  remove: (id) => api.delete(`/tenants/${id}`),
 };
 
 export default api;
