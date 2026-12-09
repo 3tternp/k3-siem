@@ -1042,17 +1042,22 @@ the SOAR execution result rather than silently pretending to succeed.
 | 🔌 **Real-time** | WebSocket (ws) | 8.18 |
 | 🐘 **Database** | PostgreSQL (prod) / SQLite (dev) — relational data | 16 / built-in |
 | 📈 **Log Store** | ClickHouse — events, audit_log, process_nodes | 24 |
-| 🐍 **Agent** | Python + requests + psutil + pyyaml | 3.12 |
+| 🐍 **Agent (Python)** | Python + requests + psutil + pyyaml | 3.12 |
+| ⚙️ **Agent (Native)** | C++17 + CMake + libcurl + nlohmann/json (Windows Event Log/WUA, journald, macOS unified log) | C++17 / CMake ≥ 3.16 |
 | 🐳 **Deployment** | Docker + Docker Compose (multi-stage, non-root, healthcheck) | — |
 | 🔐 **Auth** | JWT + bcrypt | 12h tokens |
 | 🛡️ **Security Middleware** | helmet, express-rate-limit, cors, express-validator | 8.1 / 7.5 / 2.8 / 7.2 |
 | 🔑 **Remote Agent Deploy** | ssh2 (SSH-based install) | 1.16 |
+| 🗜️ **HTTP Utilities** | compression, morgan (request logging), uuid | 1.8 / 1.10 / 11.1 |
+| ✉️ **Email Alerts** | Nodemailer (SMTP) | 9.0 |
+| 🔌 **Integrations & Threat Intel** | Slack, Teams, Jira, ServiceNow, MISP, OTX, AbuseIPDB, VirusTotal, Shodan, CrowdStrike, Palo Alto | — |
 | ⏱️ **Scheduling** | node-cron (retention purge) | 3.0 |
 | 🛡️ **CVE Scanning** | NVD CVE REST API (`services.nvd.nist.gov`) | REST 2.0 |
 | 🧬 **Log Normalization** | Custom OCSF schema mapper | OCSF 1.3.0 |
 | 🧪 **Testing** | Jest + Supertest | 29.7 / 7.0 |
 | 📡 **HTTP Client** | Axios | 1.9 |
 | 📅 **Date Utils** | date-fns | 4.1 |
+| 🏗️ **CI/CD** | GitHub Actions — native agent builds (Windows/Linux/macOS) | — |
 
 ---
 
