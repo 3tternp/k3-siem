@@ -3,7 +3,7 @@
 // previously intel_feeds rows were static seed data with a fake last_sync timestamp and
 // no code path ever actually contacted MISP/VirusTotal/AbuseIPDB/OTX.
 const cron = require('node-cron');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID: uuidv4 } = require('crypto');
 const { db, sqlNow } = require('../../models/db');
 const abuseipdb = require('./abuseipdb');
 const otx = require('./otx');
